@@ -1,0 +1,10 @@
+{
+  "name": "Guard Toss",
+  "short_name": "Guard Toss",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0e1838",
+  "theme_color": "#0e1838",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1838">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Guard Toss</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="controls" class="hidden">
+    <div id="stick"><div id="stickKnob"></div></div>
+    <div id="actionBtn" class="toss"><span id="actionLabel">HOLD
+TOSS</span></div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="score" class="hud-score">0</div>
+      <div id="combo" class="hud-combo"></div>
+    </div>
+    <div id="timer" class="hud-timer">2:00</div>
+    <div class="hud-right">
+      <button id="btnMute" class="icon-btn" aria-label="Toggle sound">🔊</button>
+      <button id="btnPause" class="icon-btn" aria-label="Pause">❚❚</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="hint" class="hint hidden">
+    <div><b>Drag left side</b> to move</div>
+    <div><b>Hold right side</b> to charge a toss &middot; release to throw</div>
+    <div><b>Tap</b> when the ring closes to catch</div>
+  </div>
+
+  <section id="screenTitle" class="screen">
+    <div class="title-block">
+      <div class="title-kicker">Marching Season</div>
+      <h1 class="title">Guard<span>Toss</span></h1>
+      <p class="tagline">Spin it. Toss it. Don't get flattened by the tubas.</p>
+    </div>
+    <div class="menu">
+      <button id="btnPlay" class="btn primary big">Play</button>
+      <button id="btnHow" class="btn">How to play</button>
+    </div>
+    <div id="how" class="card how hidden">
+      <ul>
+        <li><b>Move:</b> drag anywhere on the left side of the screen (or WASD / arrows).</li>
+        <li><b>Toss:</b> hold the right side (or Space). The longer you hold, the higher the toss and the more spins.</li>
+        <li><b>Catch:</b> stand in the landing circle and tap as the shrinking ring meets your hands. Gold means perfect.</li>
+        <li><b>Dodge:</b> bumping into band members stuns you, costs points and breaks your combo.</li>
+        <li><b>Watch your toss:</b> if it comes down on a bandmate they'll go down hard, and it costs you big.</li>
+        <li>Dropped it? Walk over it to pick it back up.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="screenCustom" class="screen hidden">
+    <div class="custom-wrap">
+      <div class="preview-box">
+        <canvas id="preview" aria-label="Character preview (tap to turn around)"></canvas>
+        <div class="preview-tip">Tap to turn around</div>
+      </div>
+      <div class="side">
+        <div class="custom-head">
+          <button id="btnBack" class="icon-btn" aria-label="Back">‹</button>
+          <h2>Your Guard Member</h2>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="look">Look</button>
+          <button class="tab" data-tab="uniform">Uniform</button>
+          <button class="tab" data-tab="gear">Equipment</button>
+        </div>
+        <div id="panel" class="panel"></div>
+        <div class="start-row">
+          <button id="btnPractice" class="btn">Practice</button>
+          <button id="btnShow" class="btn primary">Start Show</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenPause" class="screen overlay hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <div class="menu">
+        <button id="btnResume" class="btn primary">Resume</button>
+        <button id="btnRestart" class="btn">Restart</button>
+        <button id="btnMusic" class="btn">Music: On</button>
+        <button id="btnPauseCustom" class="btn">Change look / equipment</button>
+        <button id="btnQuit" class="btn ghost">Quit to menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenResults" class="screen overlay hidden">
+    <div class="card">
+      <div class="title-kicker">Show's over!</div>
+      <div id="resScore" class="res-score">0</div>
+      <div id="resBest" class="res-best"></div>
+      <div id="resStats" class="res-stats"></div>
+      <div class="menu">
+        <button id="btnAgain" class="btn primary">Play again</button>
+        <button id="btnResCustom" class="btn">Change look / equipment</button>
+        <button id="btnMenu" class="btn ghost">Main menu</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/band.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
