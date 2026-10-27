@@ -11,6 +11,8 @@
   const SHOW_LENGTH = 120;
   const BUMP_PENALTY = 50;
   const EARLY_PENALTY = 25; // per catch attempt made before the window opens
+  const MOVING_BONUS = 1.5; // multiplier for catching while walking
+  const MOVING_MIN = 0.35; // fraction of full walk speed that counts as moving
   const HIT_PENALTY = 100; // for clobbering a band member with your equipment
   const HIT_HEIGHT = 72; // equipment below this height can hit someone standing there
   const HIT_R = 16;
@@ -146,9 +148,9 @@
     it.y = p.y;
     it.h = CATCH_H;
     it.vh = v0;
-    // the equipment keeps your momentum, so you can toss on the move
-    it.vx = p.vx * 0.85;
-    it.vy = p.vy * 0.85;
+    // the toss travels at the pace you're walking, so keep moving to stay under it
+    it.vx = p.aimX || 0;
+    it.vy = p.aimY || 0;
     it.airTime = (2 * v0) / GRAVITY;
     it.catchT = S.t + it.airTime;
     it.spins = spinsFor(power, eq);
@@ -189,11 +191,13 @@
     S.catches++;
     if (perfect) S.perfects++;
     S.bestSpins = Math.max(S.bestSpins, it.spins);
-    const mult = (perfect ? 1.5 : 1) * (1 + Math.min(S.combo - 1, 20) * 0.1);
+    const moving = Math.hypot(p.vx, p.vy) >= SPEED * MOVING_MIN;
+    const mult = (perfect ? 1.5 : 1) * (moving ? MOVING_BONUS : 1) * (1 + Math.min(S.combo - 1, 20) * 0.1);
     const pts = Math.round((eq.points * Math.max(0.5, it.spins) * mult) / 5) * 5;
     S.score += pts;
     popup(p.x, p.y - 78, perfect ? 'PERFECT!' : 'Nice catch', perfect ? '#ffd54a' : '#b8ffcf', perfect ? 24 : 19, 1.1);
     popup(p.x, p.y - 56, `${GT.spinName(it.spins)}  +${pts}`, '#fff', 15, 1.1);
+    if (moving) popup(p.x, p.y - 100, `MOVING CATCH x${MOVING_BONUS}`, '#7fe3ff', 15, 1.1);
     it.state = 'held';
     p.charging = false;
     GT.audio.sfx(perfect ? 'perfect' : 'catch');
@@ -250,6 +254,9 @@
   function updatePlayer(dt) {
     const p = S.player;
     const mv = GT.input.move();
+    // the pace you're steering toward, ignoring the slowdown while charging
+    p.aimX = p.stun > 0 ? 0 : mv.x * SPEED;
+    p.aimY = p.stun > 0 ? 0 : mv.y * SPEED;
     if (p.stun > 0) {
       p.stun -= dt;
       const f = Math.pow(0.02, dt);

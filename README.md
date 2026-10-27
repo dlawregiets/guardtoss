@@ -24,6 +24,8 @@ Opening `index.html` directly from the filesystem also works.
 | Catch | Tap when the shrinking ring meets your hands (gold = perfect) | Space / J |
 | Pause | ❚❚ button | Esc / P |
 
+Catching while you're walking is worth 1.5x (stacks with perfect and combo bonuses).
+A toss travels at the pace you're walking, so keep moving steadily to stay under it.
 You must be standing in the landing circle to catch, and grabbing before the catch
 window opens costs 25 points per attempt. Bumping into band members
 stuns you, costs 50 points and breaks your combo. If your equipment comes down on a

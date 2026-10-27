@@ -21,6 +21,11 @@ window.GT = window.GT || {};
       { id: 'curly', name: 'Curly' },
       { id: 'buzz', name: 'Buzz' },
     ],
+    sleeves: [
+      { id: 'long', name: 'Long' },
+      { id: 'short', name: 'Short' },
+      { id: 'none', name: 'Sleeveless' },
+    ],
   };
 
   // spin: revolutions per second in the air. window: catch timing window in seconds.
@@ -38,6 +43,7 @@ window.GT = window.GT || {};
     hairStyle: 'ponytail',
     eyes: '#4a2c14',
     top: '#6a4c93',
+    sleeves: 'long',
     bottom: '#111111',
     accent: '#ffc914',
     shoes: '#1a1a1a',

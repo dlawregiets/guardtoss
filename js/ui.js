@@ -12,6 +12,7 @@
     ],
     uniform: [
       { key: 'top', label: 'Top', colors: OPT.cloth, custom: true },
+      { key: 'sleeves', label: 'Sleeves', styles: OPT.sleeves },
       { key: 'bottom', label: 'Pants', colors: OPT.cloth, custom: true },
       { key: 'accent', label: 'Trim & Sash', colors: OPT.cloth, custom: true },
       { key: 'shoes', label: 'Shoes', colors: OPT.shoes, custom: true },
@@ -29,6 +30,7 @@
     const l = Object.assign({}, GT.DEFAULT_LOOK, GT.store.get('look', {}));
     if (!GT.EQUIPMENT[l.equipment]) l.equipment = GT.DEFAULT_LOOK.equipment;
     if (!OPT.hairStyle.some(s => s.id === l.hairStyle)) l.hairStyle = GT.DEFAULT_LOOK.hairStyle;
+    if (!OPT.sleeves.some(s => s.id === l.sleeves)) l.sleeves = GT.DEFAULT_LOOK.sleeves;
     for (const k of ['skin', 'hair', 'eyes', 'top', 'bottom', 'accent', 'shoes', 'silk']) {
       if (!/^#[0-9a-f]{6}$/i.test(l[k])) l[k] = GT.DEFAULT_LOOK[k];
     }

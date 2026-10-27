@@ -208,6 +208,8 @@
     }
   }
 
+  const SLEEVE_LENGTH = { long: 1, short: 0.42, none: 0 };
+
   // -------------------------------------------------------------- person
   // L: look {skin, hair, hairStyle, eyes, top, bottom, accent, shoes, band?, hat?, plume?}
   // P: pose {facing: 1 front / -1 back, side: -1..1, walk, moving, arms, after(ctx)}
@@ -258,14 +260,22 @@
     // arms
     const pose = P.arms || 'down';
     const hands = HANDS[pose];
+    // fraction of the arm covered by the sleeve (band uniforms are long-sleeved)
+    const sleeve = SLEEVE_LENGTH[L.sleeves] ?? 1;
     ctx.lineCap = 'round';
+    ctx.lineWidth = 4.2;
     for (let i = 0; i < 2; i++) {
       const sx = i ? 7 : -7;
       const swing = P.moving && pose === 'down' ? (i ? -step : step) * 2.5 : 0;
       const hx = hands[i][0], hy = hands[i][1] + swing;
-      ctx.strokeStyle = shade(L.top, -0.1);
-      ctx.lineWidth = 4.2;
-      line(ctx, sx, -31, hx, hy);
+      if (sleeve < 1) {
+        ctx.strokeStyle = L.skin;
+        line(ctx, sx, -31, hx, hy);
+      }
+      if (sleeve > 0) {
+        ctx.strokeStyle = shade(L.top, -0.1);
+        line(ctx, sx, -31, sx + (hx - sx) * sleeve, -31 + (hy + 31) * sleeve);
+      }
       ctx.fillStyle = L.skin;
       circle(ctx, hx, hy, 2.6);
     }
