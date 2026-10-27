@@ -1,0 +1,14 @@
+# Local build/dev helpers
+Makefile
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Dependencies and logs (in case tooling is added later)
+node_modules/
+*.log
