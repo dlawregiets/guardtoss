@@ -66,3 +66,9 @@ Tune these in `js/config.js`.
 - `js/audio.js`: WebAudio context and sound effects (no audio files)
 - `js/music.js`: procedural pep band music: songbook, synth voices and step sequencer
 - `js/ui.js`: menus, character creator and screen flow
+
+## License
+
+Copyright 2026 Doug Steigerwald
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
