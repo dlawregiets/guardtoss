@@ -4,9 +4,9 @@ A mobile-first browser game about being in a marching band's color guard. Build 
 guard member, pick your equipment, then work the field: dodge the band, toss high,
 and nail the catch.
 
-![Guardtoss Gameplay](docs/guardtoss-gameplay.mp4?raw=true")
+<video src="https://github.com/user-attachments/assets/953769b5-f8f4-4c04-9a39-f4cf8f4d5d56">
 
-## Play
+# Play
 
 Play it at <https://dlawregiets.github.io/guardtoss>.
 
