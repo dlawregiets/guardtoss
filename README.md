@@ -6,7 +6,9 @@ and nail the catch.
 
 ## Play
 
-No build step or dependencies. Serve the folder with any static server:
+Play it at <https://dlawregiets.github.io/guardtoss>.
+
+Or run it locally. No build step or dependencies. Serve the folder with any static server:
 
 ```sh
 python3 -m http.server 8000
