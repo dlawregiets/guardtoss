@@ -8,7 +8,7 @@ and nail the catch.
 
 # Play
 
-Play it at <https://dlawregiets.github.io/guardtoss>.
+Play it at <https://dlawregiets.github.io/guardtoss/>.
 
 Or run it locally. No build step or dependencies. Serve the folder with any static server:
 
