@@ -6,7 +6,12 @@ and nail the catch.
 
 <video src="https://github.com/user-attachments/assets/953769b5-f8f4-4c04-9a39-f4cf8f4d5d56">
 
-# Play
+## About
+
+The color guard is the most important part of marching band. Throw your flag/rifle/sabre
+and avoid the band members trying to get in your way like they own the field.
+
+## Play
 
 Play it at <https://dlawregiets.github.io/guardtoss/>.
 
